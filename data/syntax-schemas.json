@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "documentTypes": [
+    {
+      "id": "starscript-script",
+      "label": "StarScript Script",
+      "pathPatterns": ["[\\\\/]StarScript(?:[\\\\/].*)?[\\\\/]scripts[\\\\/]", "[\\\\/]plugins[\\\\/]StarScript[\\\\/]scripts[\\\\/]"],
+      "contexts": {
+        "root": ["Skills", "Conditions", "Cooldown", "Events", "Imports", "Commands", "Command", "Placeholders", "Menu", "Furnace", "Anvil", "Workbench", "Stonecutter", "Grindstone", "Brewing", "Storage", "Augments"],
+        "Menu": ["Display", "Schema", "Type", "Size", "Storage", "Personal", "Icons"],
+        "Icons": ["Mapping", "Material", "Display", "Lore", "CustomModelStrings", "CustomModelColors", "Model", "Interval", "Skills", "Conditions", "ClickConditions", "Click"],
+        "Storage": ["Key", "Personal", "Id"],
+        "Furnace": ["Storage", "Personal", "Id", "Groups"],
+        "Anvil": ["Id", "Groups"],
+        "Workbench": ["Id", "Grid", "Result", "Recipes"],
+        "Stonecutter": ["Id", "Input", "Result", "Recipes"],
+        "Grindstone": ["Id", "Input", "Combine", "Result", "Recipes"],
+        "Brewing": ["Storage", "Personal", "Id", "Groups"],
+        "Augments": ["Slots"],
+        "Click": ["LEFT", "RIGHT", "MIDDLE", "SHIFT_LEFT", "SHIFT_RIGHT", "DROP", "CONTROL_DROP", "NUMBER_KEY", "DOUBLE_CLICK", "SWAP_OFFHAND"]
+      }
+    },
+    {
+      "id": "mythicinstances-config",
+      "label": "MythicInstances Config",
+      "pathPatterns": ["[\\\\/]MythicInstances(?:[\\\\/].*)?[\\\\/]config\\.ya?ml$", "[\\\\/]plugins[\\\\/]MythicInstances[\\\\/]config\\.ya?ml$"],
+      "contexts": {
+        "root": ["gamerule_defaults", "spawner_activation_ranges", "world_name_blacklist", "plugin", "animation", "dungeon"],
+        "plugin": ["notify-ingame", "verbose-logging", "autoload-worlds"],
+        "animation": ["animator", "cinematics"],
+        "animator": ["skin", "mythic-mob", "model", "flight", "speed", "hand-lead-ticks", "action-interval-ticks", "animations", "tools"],
+        "animations": ["idle", "move", "place", "break"],
+        "dungeon": ["structure-generation", "auto-expire-ticks", "expire-destination"],
+        "structure-generation": ["entity-handling"]
+      }
+    },
+    {
+      "id": "mythicinstances-worldskills",
+      "label": "MythicInstances WorldSkills",
+      "pathPatterns": ["[\\\\/]worldskills(?:[\\\\/].*)?\\.ya?ml$"],
+      "contexts": { "root": ["Skills"], "Skills": [] }
+    },
+    {
+      "id": "mythicinstances-layout",
+      "label": "MythicInstances Layout",
+      "pathPatterns": ["[\\\\/](?:instances|layouts)[\\\\/].*\\.ya?ml$"],
+      "contexts": {
+        "root": ["templates", "layout", "base", "biome", "start", "tiles", "schematic", "connectors", "anchors", "children"],
+        "schematic": ["name", "rotation", "mirror"],
+        "connectors": ["direction", "routing-tag", "width", "track-width", "corridor-width", "accepts", "kind", "type", "tags"],
+        "anchors": ["accepts", "kind", "type", "tags", "x", "y", "z"],
+        "children": ["layout", "weight", "max", "connectors"]
+      }
+    },
+    {
+      "id": "mythicinstances-room-directory",
+      "label": "MythicInstances Room Directory",
+      "pathPatterns": ["[\\\\/]rooms[\\\\/].*[\\\\/]directory\\.ya?ml$"],
+      "contexts": {
+        "root": ["rooms", "tile-sets"],
+        "rooms": ["file", "tile-sets", "origin-offset", "connectors", "anchors", "weight", "max"],
+        "connectors": ["direction", "routing-tag", "width", "track-width", "corridor-width", "accepts", "kind", "type", "tags"],
+        "anchors": ["accepts", "kind", "type", "tags", "x", "y", "z"]
+      }
+    },
+    {
+      "id": "mythicinstances-room",
+      "label": "MythicInstances Room",
+      "pathPatterns": ["[\\\\/]rooms[\\\\/].*\\.ya?ml$"],
+      "contexts": {
+        "root": ["id", "tile-sets", "origin-offset", "connectors", "connectors-offset", "anchors", "anchors-offset", "entity-handling"],
+        "connectors": ["direction", "routing-tag", "width", "track-width", "corridor-width", "accepts", "kind", "type", "tags", "x", "y", "z"],
+        "anchors": ["accepts", "kind", "type", "tags", "x", "y", "z"]
+      }
+    }
+  ]
+}

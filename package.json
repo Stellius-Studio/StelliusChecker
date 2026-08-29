@@ -1,0 +1,49 @@
+{
+  "name": "stellius-checker",
+  "displayName": "StelliusChecker",
+  "description": "Generates StelliusScribe datasets from MythicInstances and StarScript source.",
+  "version": "0.1.0",
+  "publisher": "stelliusstudio",
+  "engines": { "vscode": "^1.93.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:stelliusChecker.generateDatasets"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "stelliusChecker.generateDatasets", "title": "Stellius: Generate Editor Datasets" }
+    ],
+    "configuration": {
+      "title": "StelliusChecker",
+      "properties": {
+        "stelliusChecker.mythicInstancesSource": {
+          "type": "string",
+          "default": "mythicinstances/src/main/java",
+          "description": "Path to MythicInstances Java sources, relative to the workspace folder."
+        },
+        "stelliusChecker.starScriptSource": {
+          "type": "string",
+          "default": "StarScript/src/main/java",
+          "description": "Path to StarScript Java sources, relative to the workspace folder."
+        },
+        "stelliusChecker.datasetOutput": {
+          "type": "string",
+          "default": "StelliusScribe/data/stellius-components.json",
+          "description": "Dataset output path, relative to the workspace folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "generate": "node scripts/generate-dataset.mjs",
+    "test": "node scripts/verify-dataset.mjs",
+    "dist": "node scripts/build-dist.mjs",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.6.0"
+  }
+}
