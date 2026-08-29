@@ -37,7 +37,6 @@
     "compile": "tsc -p .",
     "generate": "node scripts/generate-dataset.mjs",
     "test": "node scripts/verify-dataset.mjs",
-    "dist": "node scripts/build-dist.mjs",
     "package": "vsce package"
   },
   "devDependencies": {
