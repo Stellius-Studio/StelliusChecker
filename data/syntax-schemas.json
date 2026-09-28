@@ -4,7 +4,7 @@
     {
       "id": "starscript-script",
       "label": "StarScript Script",
-      "pathPatterns": ["[\\\\/]StarScript(?:[\\\\/].*)?[\\\\/]scripts[\\\\/]", "[\\\\/]plugins[\\\\/]StarScript[\\\\/]scripts[\\\\/]"],
+      "pathPatterns": ["[\\\\/]StarScript(?:[\\\\/].*)?[\\\\/]scripts[\\\\/]", "[\\\\/]plugins[\\\\/]StarScript[\\\\/]scripts[\\\\/]", "[\\\\/]MythicMobs[\\\\/](?:packs[\\\\/].*[\\\\/])?(?:skills|scripts)[\\\\/]"],
       "contexts": {
         "root": ["Skills", "Conditions", "Cooldown", "Events", "Imports", "Commands", "Command", "Placeholders", "Menu", "Furnace", "Anvil", "Workbench", "Stonecutter", "Grindstone", "Brewing", "Storage", "Augments"],
         "Menu": ["Display", "Schema", "Type", "Size", "Storage", "Personal", "Icons"],
