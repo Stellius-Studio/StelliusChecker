@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "syntax": "data/syntax-schemas.json",
+  "sources": [
+    {
+      "id": "stellius/mythicinstances",
+      "name": "MythicInstances",
+      "remote": "https://github.com/Stellius-Studio/MythicInstances.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "addons/minst-map/src/main/java",
+        "addons/minst-race-addon/src/main/java",
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/stellarvisuals",
+      "name": "StellarVisuals",
+      "remote": "https://github.com/Stellius-Studio/StellarVisuals.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/mythicenchants",
+      "name": "MythicEnchants",
+      "remote": "https://github.com/Stellius-Studio/MythicEnchants.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "addons/MythicEnchantsAnvilSplit/src/main/java",
+        "addons/MythicEnchantsCurseBreaker/src/main/java",
+        "addons/MythicEnchantsLegacyMigrator/src/main/java",
+        "addons/MythicEnchantsLibrary/src/main/java",
+        "addons/MythicEnchantsOverleveled/src/main/java",
+        "addons/MythicEnchantsPacketLore/src/main/java",
+        "addons/MythicEnchantsPets/src/main/java",
+        "addons/MythicEnchantsRecipes/src/main/java",
+        "addons/MythicEnchantsScrolls/src/main/java",
+        "addons/MythicEnchantsSkript/src/main/java",
+        "addons/MythicEnchantsTables/src/main/java",
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starscript",
+      "name": "StarScript",
+      "remote": "https://github.com/Stellius-Studio/StarScript.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starlog",
+      "name": "StarLog",
+      "remote": "https://github.com/Stellius-Studio/StarLog.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starcoin",
+      "name": "StarCoin",
+      "remote": "https://github.com/Stellius-Studio/StarCoin.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starclaims",
+      "name": "StarClaims",
+      "remote": "https://github.com/Stellius-Studio/StarClaims.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/celestialchat",
+      "name": "CelestialChat",
+      "remote": "https://github.com/Stellius-Studio/CelestialChat.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "CelestialChat-AutoRespond/src/main/java",
+        "CelestialChat-ContentConnections/src/main/java",
+        "CelestialChat-Discord/src/main/java",
+        "CelestialChat-MythicMobs/src/main/java",
+        "CelestialChat-News/src/main/java",
+        "CelestialChat-Renown/src/main/java",
+        "CelestialChat-Vote/src/main/java",
+        "CelestialChat/common/src/main/java",
+        "CelestialChat/paper/src/main/java",
+        "CelestialChat/velocity/src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/raytraceantixray",
+      "name": "RayTraceAntiXray",
+      "remote": "https://github.com/Stellius-Studio/RayTraceAntiXray.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "RayTraceAntiXray/src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/vendorstar",
+      "name": "VendorStar",
+      "remote": "https://github.com/Stellius-Studio/VendorStar.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/tombstar",
+      "name": "TombStar",
+      "remote": "https://github.com/Stellius-Studio/TombStar.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starsync",
+      "name": "StarSync",
+      "remote": "https://github.com/Stellius-Studio/StarSync.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "api/src/main/java",
+        "bungeecord/src/main/java",
+        "core/src/main/java",
+        "mysql/src/main/java",
+        "paper/src/main/java",
+        "redis/src/main/java",
+        "runtime/src/main/java",
+        "starscript/src/main/java",
+        "velocity/src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starmaps",
+      "name": "StarMaps",
+      "remote": "https://github.com/Stellius-Studio/StarMaps.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": []
+    },
+    {
+      "id": "stellius/starcicd",
+      "name": "StarCICD",
+      "remote": "https://github.com/Stellius-Studio/StarCICD.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/starscreens",
+      "name": "StarScreens",
+      "remote": "https://github.com/Stellius-Studio/StarScreens.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/celestialportals",
+      "name": "CelestialPortals",
+      "remote": "https://github.com/Stellius-Studio/CelestialPortals.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "api/src/main/java",
+        "common/src/main/java",
+        "plugin/src/main/java",
+        "velocity/src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/mythicenchantsskript",
+      "name": "MythicEnchantsSkript",
+      "remote": "https://github.com/Stellius-Studio/MythicEnchantsSkript.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/mythicmaker",
+      "name": "MythicMaker",
+      "remote": "https://github.com/Stellius-Studio/MythicMaker.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/mythicdatapacks",
+      "name": "MythicDatapacks",
+      "remote": "https://github.com/Stellius-Studio/MythicDatapacks.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    },
+    {
+      "id": "stellius/deeperworld",
+      "name": "DeeperWorld",
+      "remote": "https://github.com/Stellius-Studio/DeeperWorld.git",
+      "branch": "master",
+      "visibility": "restricted",
+      "javaRoots": []
+    },
+    {
+      "id": "mythiccraft/mythicmobs",
+      "name": "MythicMobs",
+      "remote": "https://git.lumine.io/mythiccraft/MythicMobs.git",
+      "branch": "master",
+      "visibility": "restricted",
+      "javaRoots": [
+        "plugin/src/main/java"
+      ]
+    },
+    {
+      "id": "mythiccraft/mythiccrucible",
+      "name": "MythicCrucible",
+      "remote": "https://git.lumine.io/mythiccraft/mythiccrucible.git",
+      "branch": "master",
+      "visibility": "restricted",
+      "javaRoots": [
+        "plugin/src/main/java",
+        "api/src/main/java"
+      ]
+    },
+    {
+      "id": "mythiccraft/model-engine-4",
+      "name": "ModelEngine",
+      "remote": "https://git.lumine.io/mythiccraft/model-engine-4.git",
+      "branch": "development",
+      "visibility": "restricted",
+      "javaRoots": [
+        "plugin/src/main/java",
+        "api/src/main/java"
+      ]
+    },
+    {
+      "id": "mythiccraft/mythicachievements",
+      "name": "MythicAchievements",
+      "remote": "https://git.lumine.io/mythiccraft/mythicachievements.git",
+      "branch": "master",
+      "visibility": "restricted",
+      "javaRoots": [
+        "plugin/src/main/java",
+        "api/src/main/java"
+      ]
+    },
+    {
+      "id": "mythiccraft/mythicrpg",
+      "name": "MythicRPG",
+      "remote": "https://git.lumine.io/mythiccraft/mythicrpg.git",
+      "branch": "master",
+      "visibility": "restricted",
+      "javaRoots": [
+        "plugin/src/main/java",
+        "api/src/main/java"
+      ]
+    },
+    {
+      "id": "mythiccraft/mythicenchants",
+      "name": "MythicEnchants",
+      "remote": "https://git.lumine.io/mythiccraft/mythicenchants.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "src/main/java"
+      ]
+    }
+  ]
+}

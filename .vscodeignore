@@ -5,6 +5,9 @@ src/**
 scripts/**
 lib/**
 test/**
+deployment/**
+sources.registry.json
+AGENTS.md
 docs/**
 tsconfig.json
 **/*.map

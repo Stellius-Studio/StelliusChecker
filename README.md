@@ -50,4 +50,8 @@ Supported: Mythic component/placeholder annotations, repeatable `MythicField`/`M
 
 Still required: inherited attributes, config-getter inference, cross-file constants, load-event/factory registrations, dynamic/compound trigger catalogs, JavaScript APIs, manual metadata overlays, version policy, runtime registration comparison, remaining repository adapters, and complete consumer integration. A successful parse does not mean every runtime component has been discovered; read each source's coverage limitations.
 
-No automatic worker, webhooks, scheduled source updates, public hosting, wiki replacement, Scribe release, or upstream submission is enabled by this change. Those should consume validated immutable bundles after the real-source coverage gaps are resolved.
+The source worker and scheduled-service templates are implemented separately from the VS Code extension. Public hosting, live wiki manifest replacement, a forked Scribe release, and upstream submission remain separate rollout steps after the real-source coverage gaps are resolved.
+
+## Continuous updates
+
+The source updater, explicit repository registry, per-plugin release isolation, freshness reporting and existing-server service templates are documented in [continuous-updates.md](docs/continuous-updates.md). The service needs an intentional server installation; it does not start as part of installing the VS Code extension. The shared-data producer is ready for staging, while source coverage and consumer migration remain in progress.

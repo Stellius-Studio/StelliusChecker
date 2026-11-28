@@ -63,7 +63,8 @@
     "test": "node --test test/*.test.mjs",
     "package": "vsce package --no-dependencies",
     "vscode:prepublish": "npm run compile",
-    "verify:legacy": "node scripts/verify-dataset.mjs"
+    "verify:legacy": "node scripts/verify-dataset.mjs",
+    "update:sources": "node scripts/update-sources.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

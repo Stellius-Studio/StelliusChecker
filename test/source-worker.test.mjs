@@ -1,0 +1,130 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { updateSources, validateRegistry } from '../lib/source-worker.mjs';
+
+async function setup(t) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'source-worker-test-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const state = path.join(root, 'worker');
+  const sources = [];
+  function git(repository, args) { return execFileSync('git', ['-C', repository, ...args], { encoding: 'utf8', stdio: 'pipe' }).trim(); }
+  async function repository(id, text) {
+    const directory = path.join(root, id);
+    await fs.mkdir(path.join(directory, 'src'), { recursive: true });
+    await fs.writeFile(path.join(directory, 'src', 'Example.java'), text);
+    git(directory, ['init', '--quiet', '--initial-branch=main']);
+    git(directory, ['add', '.']);
+    git(directory, ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Initial source']);
+    const source = { id: `stellius/${id}`, name: id, remote: directory, branch: 'main', visibility: 'restricted', javaRoots: ['src'] };
+    sources.push(source);
+    return directory;
+  }
+  const registry = { schemaVersion: 1, sources };
+  const run = () => updateSources(registry, root, state, { allowLocalRemotes: true });
+  const commit = directory => { git(directory, ['add', '.']); git(directory, ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Update source']); };
+  return { root, state, registry, repository, run, commit, git };
+}
+
+test('One broken plugin does not stop another; unchanged inputs are not rebuilt', async t => {
+  const f = await setup(t);
+  await f.repository('broken', '@MythicMechanic(name=Unknown.VALUE) class Broken {}');
+  const good = await f.repository('good', '@MythicMechanic(name="first") class Good {}');
+  const first = await f.run();
+  assert.deepEqual(first.sources.map(s => s.status), ['blocked', 'current']);
+  const pointer = path.join(f.state, 'sources/stellius/good/restricted/latest.json');
+  const active = await fs.readFile(pointer, 'utf8');
+  const second = await f.run();
+  assert.ok(second.sources.every(s => s.unchanged));
+  assert.equal(second.sources[1].lastBuiltAt, first.sources[1].lastBuiltAt);
+  assert.equal(await fs.readFile(pointer, 'utf8'), active);
+  await fs.writeFile(path.join(good, 'src/Example.java'), '@MythicMechanic(name="second") class Good {}');
+  f.commit(good);
+  const third = await f.run();
+  assert.notEqual(third.sources[1].lastGood.revision, first.sources[1].lastGood.revision);
+  assert.equal(third.sources[0].status, 'blocked');
+});
+
+test('Worker reads configured remote branch and preserves unpublished working edits', async t => {
+  const f = await setup(t);
+  const original = await f.repository('plugin', '@MythicMechanic(name="committed") class Good {}');
+  await fs.writeFile(path.join(original, 'src/Example.java'), '@MythicMechanic(name="unpublished") class Good {}');
+  const report = await f.run();
+  assert.equal(report.sources[0].status, 'current');
+  const dataset = JSON.parse(await fs.readFile(path.join(f.state, 'sources/stellius/plugin/restricted/releases', report.sources[0].lastGood.bundle, 'dataset.json')));
+  assert.equal(dataset.components[0].name, 'committed');
+  assert.match(await fs.readFile(path.join(original, 'src/Example.java'), 'utf8'), /unpublished/);
+});
+
+test('A later extraction failure preserves the last-good dataset', async t => {
+  const f = await setup(t);
+  const original = await f.repository('plugin', '@MythicMechanic(name="good") class Good {}');
+  const first = await f.run();
+  const pointer = path.join(f.state, 'sources/stellius/plugin/restricted/latest.json');
+  const active = await fs.readFile(pointer, 'utf8');
+  await fs.writeFile(path.join(original, 'src/Example.java'), 'class Broken {'); f.commit(original);
+  const second = await f.run();
+  assert.equal(second.sources[0].status, 'blocked');
+  assert.deepEqual(second.sources[0].lastGood, first.sources[0].lastGood);
+  assert.equal(await fs.readFile(pointer, 'utf8'), active);
+});
+
+test('Rewritten remote history requires review and preserves the active feed', async t => {
+  const f = await setup(t);
+  const original = await f.repository('plugin', '@MythicMechanic(name="old") class Good {}');
+  const first = await f.run();
+  await fs.writeFile(path.join(original, 'src/Example.java'), '@MythicMechanic(name="new") class Good {}');
+  f.git(original, ['add', '.']);
+  f.git(original, ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--amend', '--quiet', '-m', 'Rewritten source']);
+  const second = await f.run();
+  assert.equal(second.sources[0].status, 'failed');
+  assert.match(second.sources[0].reason, /history was rewritten/);
+  assert.deepEqual(second.sources[0].lastGood, first.sources[0].lastGood);
+});
+
+test('Repositories without a supported source adapter remain visible and synchronized', async t => {
+  const f = await setup(t);
+  await f.repository('plugin', 'class Plain {}');
+  f.registry.sources[0].javaRoots = [];
+  const result = await f.run();
+  assert.equal(result.sources[0].status, 'needs-adapter');
+  assert.match(result.sources[0].head, /^[a-f0-9]{40}$/);
+});
+
+test('Registry rejects duplicate IDs, credential URLs and unsafe branch/root paths', () => {
+  const source = { id: 'stellius/plugin', name: 'Plugin', remote: 'https://github.com/Stellius-Studio/Plugin.git', branch: 'main', visibility: 'restricted', javaRoots: ['src/main/java'] };
+  assert.throws(() => validateRegistry({ schemaVersion: 1, sources: [source, source] }), /duplicate/);
+  for (const change of [{ remote: 'https://user:secret@example.com/repo.git' }, { branch: '../main' }, { javaRoots: ['../../other'] }]) {
+    assert.throws(() => validateRegistry({ schemaVersion: 1, sources: [{ ...source, ...change }] }));
+  }
+});
+
+test('Changing compiler inputs rebuilds an unchanged source and retention stays bounded', async t => {
+  const f = await setup(t);
+  await f.repository('plugin', '@MythicMechanic(name="good") class Good {}');
+  f.registry.syntax = 'syntax.json';
+  let previous;
+  for (let i = 0; i < 5; i++) {
+    await fs.writeFile(path.join(f.root, 'syntax.json'), JSON.stringify({ documentTypes: [], revision: i }));
+    const report = await f.run();
+    assert.equal(report.sources[0].status, 'current');
+    if (previous) assert.notEqual(report.sources[0].lastGood.bundle, previous);
+    previous = report.sources[0].lastGood.bundle;
+  }
+  const releases = await fs.readdir(path.join(f.state, 'sources/stellius/plugin/restricted/releases'));
+  assert.equal(releases.length, 3);
+  assert.ok(releases.includes(previous));
+});
+
+test('An unchanged source cannot report current when its active dataset is corrupted', async t => {
+  const f = await setup(t);
+  await f.repository('plugin', '@MythicMechanic(name="good") class Good {}');
+  const first = await f.run();
+  await fs.writeFile(path.join(f.state, 'sources/stellius/plugin/restricted/releases', first.sources[0].lastGood.bundle, 'dataset.json'), '{}');
+  const second = await f.run();
+  assert.equal(second.sources[0].status, 'failed');
+  assert.match(second.sources[0].reason, /content failed verification/);
+});

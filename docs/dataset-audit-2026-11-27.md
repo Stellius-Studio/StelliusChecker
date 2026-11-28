@@ -32,3 +32,11 @@ Thirteen fixture tests cover extraction, source scoping, deterministic bundles, 
 After pinning patched Lodash dependencies, `npm audit --omit=dev` reported zero runtime advisories. The full development-tool audit still reported ten advisories in the inherited VSIX packaging dependency tree; resolve and recheck that toolchain before a public extension release. Third-party parser notices are included with the bundle.
 
 Next: use the existing fork for a tested consumer migration; port the remaining extraction strategies; define placeholder scopes and runtime authority; reconcile wiki/manual descriptions and tags; implement versioned manifests in consumers, search metadata and the source worker. No source repo was reset, no upstream proposal was submitted, and no deployed wiki/editor feed changed during this audit.
+
+## Continuous-update implementation
+
+The next implementation on `feat/shared-dataset-pipeline` adds a remote-source worker and a reviewed registry of 20 active Stellius repositories plus six Mythic source repositories. All six Mythic source branches and Java roots were checked through the authenticated GitLab API; MythicAchievements uses `plugin/src/main/java` and `api/src/main/java`. Organization layouts were checked through GitHub trees, including multi-module plugins, addons, and the StarScript archive exclusion.
+
+Eight additional worker tests pass: independent plugin progress, skipped unchanged builds, committed-branch isolation from local edits, last-good preservation, history rewrite handling, missing adapters, bounded release retention, and cached-content integrity. Combined with the existing thirteen producer tests, this covers 21 checks. The production-only dependency lock installs successfully. A separate native wiki refresh fallback passed all 325 wiki API tests.
+
+Worker files are staged on the existing server, but no service or new credential file was installed and no timer was enabled. Production activation is awaiting explicit approval after automatic approval review rejected the persistent service/credential setup. Older remote wiki branch renames are also awaiting approval; the current Checker branch and isolated wiki feature branch already have neutral feature names. Source-generated wiki/Scribe replacement remains blocked by the known coverage gaps.
