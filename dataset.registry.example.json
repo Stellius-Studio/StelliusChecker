@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "audience": "restricted",
+  "syntax": "data/syntax-schemas.json",
+  "sources": [
+    {
+      "id": "stellius/mythicinstances",
+      "name": "MythicInstances",
+      "repository": "../mythicinstances",
+      "javaRoots": ["src/main/java"],
+      "visibility": "restricted"
+    },
+    {
+      "id": "stellius/starscript",
+      "name": "StarScript",
+      "repository": "../StarScript",
+      "javaRoots": ["src/main/java"],
+      "visibility": "restricted"
+    }
+  ]
+}

@@ -1,16 +1,30 @@
 {
   "name": "stellius-checker",
   "displayName": "StelliusChecker",
-  "description": "Generates StelliusScribe datasets from MythicInstances and StarScript source.",
-  "version": "0.1.0",
+  "description": "Builds versioned source metadata for Stellius Wiki and Scribe.",
+  "version": "0.2.0",
   "publisher": "stelliusstudio",
-  "engines": { "vscode": "^1.93.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand:stelliusChecker.generateDatasets"],
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:stelliusChecker.generateDatasets",
+    "onCommand:stelliusChecker.previewDatasets"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      { "command": "stelliusChecker.generateDatasets", "title": "Stellius: Generate Editor Datasets" }
+      {
+        "command": "stelliusChecker.generateDatasets",
+        "title": "Stellius: Generate Editor Datasets"
+      },
+      {
+        "command": "stelliusChecker.previewDatasets",
+        "title": "Stellius: Preview Dataset Changes"
+      }
     ],
     "configuration": {
       "title": "StelliusChecker",
@@ -29,20 +43,44 @@
           "type": "string",
           "default": "StelliusScribe/data/stellius-components.json",
           "description": "Dataset output path, relative to the workspace folder."
+        },
+        "stelliusChecker.registryFile": {
+          "type": "string",
+          "default": "",
+          "description": "Optional shared dataset registry file, relative to the workspace. Overrides the two source settings."
+        },
+        "stelliusChecker.datasetDirectory": {
+          "type": "string",
+          "default": ".stellius/datasets",
+          "description": "Directory for immutable dataset releases and isolated previews."
         }
       }
     }
   },
   "scripts": {
-    "compile": "tsc -p .",
+    "compile": "tsc -p . && esbuild lib/dataset.mjs --bundle --platform=node --target=node20 --format=cjs --outfile=out/dataset.cjs",
     "generate": "node scripts/generate-dataset.mjs",
-    "test": "node scripts/verify-dataset.mjs",
-    "package": "vsce package"
+    "test": "node --test test/*.test.mjs",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile",
+    "verify:legacy": "node scripts/verify-dataset.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.93.0",
     "@vscode/vsce": "^3.2.1",
+    "esbuild": "0.28.2",
     "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "java-parser": "3.0.1"
+  },
+  "overrides": {
+    "lodash": "4.18.1",
+    "lodash-es": "4.18.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Stellius-Studio/StelliusChecker.git"
   }
 }

@@ -1,103 +1,69 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import * as vscode from 'vscode';
 
-type ComponentKind = 'mechanic' | 'condition' | 'targeter' | 'placeholder' | 'trigger';
-
-interface Component {
-    name: string;
-    aliases: string[];
-    kind: ComponentKind;
-    source: 'MythicInstances' | 'StarScript';
-    file: string;
-    description?: string;
-}
-
-interface Dataset {
-    schemaVersion: 1;
-    generatedAt: string;
-    components: Component[];
-    syntax: unknown;
-}
+type Dataset = { components: unknown[]; diagnostics: unknown[]; complete: boolean };
+const engine = require('./dataset.cjs') as {
+    buildDataset(config: unknown, base: string): Promise<Dataset>;
+    publishBundle(dataset: Dataset, output: string, options: { preview: boolean }): Promise<{ directory: string }>;
+};
 
 export function activate(context: vscode.ExtensionContext): void {
-    context.subscriptions.push(
-        vscode.commands.registerCommand('stelliusChecker.generateDatasets', async () => {
-            const workspace = vscode.workspace.workspaceFolders?.[0];
-            if (!workspace) {
-                void vscode.window.showErrorMessage('StelliusChecker needs an open workspace.');
-                return;
+    for (const preview of [false, true]) {
+        context.subscriptions.push(vscode.commands.registerCommand(
+            preview ? 'stelliusChecker.previewDatasets' : 'stelliusChecker.generateDatasets',
+            async () => {
+                const workspace = vscode.workspace.workspaceFolders?.[0];
+                if (!workspace) {
+                    void vscode.window.showErrorMessage('StelliusChecker needs an open workspace.');
+                    return;
+                }
+                const config = vscode.workspace.getConfiguration('stelliusChecker');
+                const resolve = (setting: string) => path.resolve(workspace.uri.fsPath, config.get<string>(setting)!);
+                try {
+                    let registry: unknown;
+                    let base = workspace.uri.fsPath;
+                    if (config.get<string>('registryFile')) {
+                        const file = resolve('registryFile');
+                        base = path.dirname(file);
+                        registry = JSON.parse(await fs.readFile(file, 'utf8'));
+                    } else {
+                        const sources = [
+                            { setting: 'mythicInstancesSource', id: 'stellius/mythicinstances', name: 'MythicInstances' },
+                            { setting: 'starScriptSource', id: 'stellius/starscript', name: 'StarScript' },
+                        ].map(source => {
+                            const root = resolve(source.setting);
+                            const repository = execFileSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+                            return { id: source.id, name: source.name, visibility: 'restricted', repository,
+                                javaRoots: [path.relative(repository, root)] };
+                        });
+                        registry = { schemaVersion: 1, audience: 'restricted', sources,
+                            syntax: path.join(context.extensionPath, 'data', 'syntax-schemas.json') };
+                    }
+                    const dataset = await engine.buildDataset(registry, base);
+                    const bundle = await engine.publishBundle(dataset, resolve('datasetDirectory'), { preview });
+                    // Keep the installed standalone Scribe compatible, only after a clean validated release.
+                    if (!preview) {
+                        const output = resolve('datasetOutput');
+                        await fs.mkdir(path.dirname(output), { recursive: true });
+                        const temporary = path.join(path.dirname(output), `.dataset-${randomUUID()}.json`);
+                        try {
+                            await fs.copyFile(path.join(bundle.directory, 'stellius-components.json'), temporary);
+                            await fs.rename(temporary, output);
+                        } finally { await fs.rm(temporary, { force: true }); }
+                    }
+                    void vscode.window.showInformationMessage(
+                        `${preview ? 'Dataset preview' : 'Dataset'}: ${dataset.components.length} components, ${dataset.diagnostics.length} issues.`,
+                        'Open dataset'
+                    ).then(action => {
+                        if (action) void vscode.window.showTextDocument(vscode.Uri.file(path.join(bundle.directory, 'dataset.json')));
+                    });
+                } catch (error) {
+                    void vscode.window.showErrorMessage(`Stellius dataset generation failed: ${String(error)}`);
+                }
             }
-            const config = vscode.workspace.getConfiguration('stelliusChecker');
-            const resolve = (setting: string) =>
-                path.resolve(workspace.uri.fsPath, config.get<string>(setting)!);
-            try {
-                const sources = [
-                    { root: resolve('mythicInstancesSource'), source: 'MythicInstances' as const },
-                    { root: resolve('starScriptSource'), source: 'StarScript' as const },
-                ];
-                const components = (await Promise.all(sources.map(async entry =>
-                    scanSource(entry.root, entry.source)))).flat();
-                const dataset: Dataset = {
-                    schemaVersion: 1,
-                    generatedAt: new Date().toISOString(),
-                    components: deduplicate(components),
-                    syntax: JSON.parse(await fs.readFile(path.join(context.extensionPath, 'data', 'syntax-schemas.json'), 'utf8')),
-                };
-                const output = resolve('datasetOutput');
-                await fs.mkdir(path.dirname(output), { recursive: true });
-                await fs.writeFile(output, `${JSON.stringify(dataset, null, 2)}\n`, 'utf8');
-                void vscode.window.showInformationMessage(
-                    `Stellius dataset generated: ${dataset.components.length} components.`
-                );
-            } catch (error) {
-                void vscode.window.showErrorMessage(`Stellius dataset generation failed: ${String(error)}`);
-            }
-        })
-    );
-}
-
-async function scanSource(root: string, source: Component['source']): Promise<Component[]> {
-    const files = await findJavaFiles(root);
-    const results = await Promise.all(files.map(async file => parseJavaFile(file, source)));
-    return results.flat();
-}
-
-async function findJavaFiles(directory: string): Promise<string[]> {
-    const entries = await fs.readdir(directory, { withFileTypes: true });
-    const children = await Promise.all(entries.map(async entry => {
-        const target = path.join(directory, entry.name);
-        if (entry.isDirectory()) return findJavaFiles(target);
-        return entry.isFile() && entry.name.endsWith('.java') ? [target] : [];
-    }));
-    return children.flat();
-}
-
-async function parseJavaFile(file: string, source: Component['source']): Promise<Component[]> {
-    const text = await fs.readFile(file, 'utf8');
-    const components: Component[] = [];
-    const annotation = /@Mythic(Mechanic|Condition|Targeter|Placeholder)\s*\(([\s\S]*?)\)\s*(?:public\s+)?(?:final\s+)?class\s+(\w+)/g;
-    for (const match of text.matchAll(annotation)) {
-        const kind = match[1].toLowerCase() as ComponentKind;
-        const body = match[2];
-        const name = /\bname\s*=\s*"([^"]+)"/.exec(body)?.[1];
-        if (!name) continue;
-        const aliases = [...(body.match(/\baliases\s*=\s*\{([^}]*)\}/)?.[1] ?? '').matchAll(/"([^"]+)"/g)]
-            .map(alias => alias[1]);
-        const description = /\bdescription\s*=\s*"([^"]+)"/.exec(body)?.[1];
-        components.push({ name, aliases, kind, source, file, description });
+        ));
     }
-    for (const match of text.matchAll(/new\s+TriggerDefinition\s*\(\s*"([^"]+)"/g)) {
-        components.push({ name: `on${match[1]}`, aliases: [match[1]], kind: 'trigger', source, file });
-    }
-    return components;
-}
-
-function deduplicate(components: Component[]): Component[] {
-    const seen = new Map<string, Component>();
-    for (const component of components) {
-        const key = `${component.kind}:${component.name.toLowerCase()}`;
-        if (!seen.has(key)) seen.set(key, component);
-    }
-    return [...seen.values()].sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
 }

@@ -3,6 +3,8 @@
 node_modules/**
 src/**
 scripts/**
+lib/**
+test/**
 docs/**
 tsconfig.json
 **/*.map
