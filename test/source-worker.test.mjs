@@ -138,3 +138,28 @@ test('A branch advancing beyond the shallow window is verified without a false r
   assert.equal(second.sources[0].status, 'current');
   assert.notEqual(second.sources[0].lastGood.revision, first.sources[0].lastGood.revision);
 });
+
+test('A crashed extraction child cannot stop later sources and leaves no temporary request files', async t => {
+  const f = await setup(t);
+  await f.repository('bad', '@MythicMechanic(name="bad") class Bad {}');
+  await f.repository('good', '@MythicMechanic(name="good") class Good {}');
+  f.registry.sources[0].javaRoots = ['missing-source-root'];
+  const report = await f.run();
+  assert.equal(report.sources[0].status, 'failed');
+  assert.match(report.sources[0].reason, /Source extraction process failed/);
+  assert.equal(report.sources[1].status, 'current');
+  const files = await fs.readdir(path.join(f.state, 'sources/stellius/bad'));
+  assert.ok(!files.some(file => file.startsWith('.extract-') || file.startsWith('.result-') || file.startsWith('snapshot-')));
+});
+
+test('A restarted worker removes its abandoned snapshot before checking the same source again', async t => {
+  const f = await setup(t);
+  await f.repository('plugin', '@MythicMechanic(name="good") class Good {}');
+  const first = await f.run();
+  const root = path.join(f.state, 'sources/stellius/plugin');
+  const orphan = path.join(root, 'snapshot-12345678-1234-1234-1234-123456789abc');
+  f.git(path.join(root, 'repository.git'), ['worktree', 'add', '--quiet', '--detach', orphan, first.sources[0].head]);
+  const second = await f.run();
+  assert.equal(second.sources[0].status, 'current');
+  await assert.rejects(fs.stat(orphan), { code: 'ENOENT' });
+});

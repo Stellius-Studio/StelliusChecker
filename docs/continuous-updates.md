@@ -21,7 +21,7 @@ Each source keeps the three newest release bundles and two newest preview bundle
 
 The supplied service/timer templates reuse an existing Node 22 + Git image pinned by digest through `CHECKER_RUNTIME_IMAGE`. Install the runtime-only `deployment/runtime` package/lock in a release directory, alongside `lib`, `scripts`, `data`, and `sources.registry.json`. Point `/opt/stellius-datasets/current` at the reviewed release. Run `npm ci --omit=dev --ignore-scripts` with that runtime lock; do not install or run plugin dependencies.
 
-The worker mounts that code read-only and writes only `/var/lib/stellius-datasets`, owned by uid 1000. It has one CPU, a 768 MiB memory limit and a small temporary filesystem. There is no paid scheduler, hosted build runner or search API involved.
+The worker mounts that code read-only and writes only `/var/lib/stellius-datasets`, owned by uid 1000. It has one CPU, a 1.5 GiB container memory limit and a small temporary filesystem. Each source extraction runs in a separate child process with a bounded heap, so parser memory is released between plugins and a failed extractor cannot terminate the coordinator. There is no paid scheduler, hosted build runner or search API involved.
 
 Credentials stay outside the repository. Mount the existing GitHub credential store read-only at `/run/git-credentials` and set `CHECKER_CREDENTIAL_FILE` to that path. A protected `/etc/stellius-datasets/worker.env` supplies `CHECKER_GITLAB_TOKEN`; the askpass helper returns it only for `git.lumine.io`. Never put credentials in remote URLs, command arguments, status files, generated bundles or commits. `/etc/stellius-datasets/service.env` contains the runtime image digest. Restrict both files to the server operator.
 
