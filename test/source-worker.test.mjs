@@ -128,3 +128,13 @@ test('An unchanged source cannot report current when its active dataset is corru
   assert.equal(second.sources[0].status, 'failed');
   assert.match(second.sources[0].reason, /content failed verification/);
 });
+
+test('A branch advancing beyond the shallow window is verified without a false rewrite failure', async t => {
+  const f = await setup(t);
+  const original = await f.repository('plugin', '@MythicMechanic(name="good") class Good {}');
+  const first = await f.run();
+  for (let i = 0; i < 35; i++) f.git(original, ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '--allow-empty', '-m', `Advance ${i}`]);
+  const second = await f.run();
+  assert.equal(second.sources[0].status, 'current');
+  assert.notEqual(second.sources[0].lastGood.revision, first.sources[0].lastGood.revision);
+});

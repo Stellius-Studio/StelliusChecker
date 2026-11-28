@@ -294,6 +294,17 @@
       "javaRoots": [
         "src/main/java"
       ]
+    },
+    {
+      "id": "mythiccraft/mythicseasons",
+      "name": "MythicSeasons",
+      "remote": "https://git.lumine.io/mythiccraft/mythicseasons.git",
+      "branch": "main",
+      "visibility": "restricted",
+      "javaRoots": [
+        "Plugin/src/main/java",
+        "Interfaces/src/main/java"
+      ]
     }
   ]
 }

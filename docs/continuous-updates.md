@@ -1,6 +1,6 @@
 # Continuous source updates
 
-The source worker is independent of wiki editing. `sources.registry.json` contains 20 active Stellius repositories and six Mythic source repositories, with explicit source branches and active Java roots. It excludes StarScript's archived GUI copy. DeeperWorld (Kotlin) and StarMaps (no Java source) remain registered so they cannot disappear from freshness reporting; they require additional adapters.
+The source worker is independent of wiki editing. `sources.registry.json` contains 20 active Stellius repositories and seven Mythic source repositories, with explicit source branches and active Java roots. It excludes StarScript's archived GUI copy. DeeperWorld (Kotlin) and StarMaps (no Java source) remain registered so they cannot disappear from freshness reporting; they require additional adapters.
 
 ## Running one cycle
 
@@ -15,7 +15,7 @@ The worker fetches the registered remote branch into its own bare cache and buil
 
 A source partition receives a new release only when it passes extraction. Failed or incomplete candidates retain that partition's last-good pointer while other plugins advance. Unchanged source revisions and compiler/configuration fingerprints skip extraction. Known incomplete inputs are also cached until an input changes, avoiding expensive repeated failures. Every fetch and result remains visible in the private `status.json` report. Keep this report and the cache outside any public web mount: it names private source revisions and diagnostics.
 
-Each source keeps the three newest release bundles and two newest preview bundles, always protecting its active release. The current source worktree is removed after extraction. Bare source history remains cached for ancestry checks; monitor storage separately from bundle retention.
+Each source keeps the three newest release bundles and two newest preview bundles, always protecting its active release. The current source worktree is removed after extraction. Source history initially uses a 32-commit window and expands only when needed to verify ancestry; monitor cache storage separately from bundle retention.
 
 ## Existing-server deployment
 
