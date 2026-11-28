@@ -8,6 +8,7 @@ Type=oneshot
 EnvironmentFile=/etc/stellius-datasets/service.env
 TimeoutStartSec=2400
 SuccessExitStatus=2
+ExecStartPre=/usr/bin/python3 /opt/stellius-datasets/current/deployment/recover-worker-lock.py --state /var/lib/stellius-datasets
 ExecStart=/usr/bin/docker run --rm --name stellius-source-worker --user 1000:1000 --read-only --tmpfs /tmp:rw,nosuid,nodev,size=96m --cpus 1 --memory 768m --memory-swap 768m --env-file /etc/stellius-datasets/worker.env --env CHECKER_CREDENTIAL_FILE=/run/git-credentials --env GIT_ASKPASS=/worker/scripts/git-askpass.mjs --mount type=bind,src=/opt/stellius-datasets/current,dst=/worker,readonly --mount type=bind,src=/var/lib/stellius-datasets,dst=/state --mount type=bind,src=/root/var/www/wiki/production/git-credentials,dst=/run/git-credentials,readonly ${CHECKER_RUNTIME_IMAGE} node /worker/scripts/update-sources.mjs --config /worker/sources.registry.json --state /state
 
 [Install]

@@ -4,3 +4,4 @@ dist/
 *.vsix
 *.local.json
 .stellius/
+__pycache__/

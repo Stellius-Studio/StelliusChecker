@@ -27,6 +27,8 @@ Credentials stay outside the repository. Mount the existing GitHub credential st
 
 Validate the service with `systemd-analyze verify`, perform a first cycle, review every source status and confirm last-good behavior, then enable `stellius-source-update.timer`. Stop the timer before changing credentials or worker code. A rollback changes the `current` release symlink and reruns a cycle; old dataset pointers remain usable. The service is not enabled merely by committing these templates.
 
+The service preflight recovers a crashed container's lock only after Docker proves that container has stopped or has been removed. It retains the lock if the container is running, Docker is unavailable, or ownership is unfamiliar. Verify this recovery with `python -m unittest discover -s test -p test_worker_recovery.py`.
+
 ## Consumer rollout
 
 Source synchronization and derived wiki publication are separate steps. Generated bundles remain private until a reviewed publishing policy and consumer mapping authorize their contents. No source cache is mounted into the wiki. The existing wiki manifest and Scribe compatibility projections are ready for staging, but dynamic registries, scope collisions and other known extraction gaps still prevent complete parity. Automatic free-form rewriting of authored wiki pages is not part of the worker.
