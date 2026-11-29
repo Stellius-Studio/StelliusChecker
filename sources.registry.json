@@ -43,6 +43,37 @@
         "addons/MythicEnchantsSkript/src/main/java",
         "addons/MythicEnchantsTables/src/main/java",
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicenchants",
+          "remote": "https://git.lumine.io/mythiccraft/mythicenchants.wiki.git",
+          "branch": "main",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicenchants",
+          "componentPaths": [
+            {
+              "kind": "mechanic",
+              "prefix": "Mechanics"
+            },
+            {
+              "kind": "condition",
+              "prefix": "Conditions"
+            },
+            {
+              "kind": "targeter",
+              "prefix": "Targeters"
+            },
+            {
+              "kind": "trigger",
+              "prefix": "Triggers"
+            },
+            {
+              "kind": "placeholder",
+              "prefix": "Placeholders"
+            }
+          ]
+        }
       ]
     },
     {
@@ -239,6 +270,15 @@
       "visibility": "restricted",
       "javaRoots": [
         "plugin/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicmobs",
+          "remote": "https://git.lumine.io/mythiccraft/MythicMobs.wiki.git",
+          "branch": "master",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicmobs"
+        }
       ]
     },
     {
@@ -250,6 +290,15 @@
       "javaRoots": [
         "plugin/src/main/java",
         "api/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythiccrucible",
+          "remote": "https://git.lumine.io/mythiccraft/mythiccrucible.wiki.git",
+          "branch": "master",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythiccrucible"
+        }
       ]
     },
     {
@@ -261,6 +310,15 @@
       "javaRoots": [
         "plugin/src/main/java",
         "api/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "modelengine",
+          "remote": "https://git.lumine.io/mythiccraft/model-engine-4.wiki.git",
+          "branch": "master",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/modelengine"
+        }
       ]
     },
     {
@@ -272,6 +330,15 @@
       "javaRoots": [
         "plugin/src/main/java",
         "api/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicachievements",
+          "remote": "https://git.lumine.io/mythiccraft/mythicachievements.wiki.git",
+          "branch": "master",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicachievements"
+        }
       ]
     },
     {
@@ -283,6 +350,15 @@
       "javaRoots": [
         "plugin/src/main/java",
         "api/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicrpg",
+          "remote": "https://git.lumine.io/mythiccraft/mythicrpg.wiki.git",
+          "branch": "master",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicrpg"
+        }
       ]
     },
     {
@@ -293,6 +369,37 @@
       "visibility": "restricted",
       "javaRoots": [
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicenchants",
+          "remote": "https://git.lumine.io/mythiccraft/mythicenchants.wiki.git",
+          "branch": "main",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicenchants",
+          "componentPaths": [
+            {
+              "kind": "mechanic",
+              "prefix": "Mechanics"
+            },
+            {
+              "kind": "condition",
+              "prefix": "Conditions"
+            },
+            {
+              "kind": "targeter",
+              "prefix": "Targeters"
+            },
+            {
+              "kind": "trigger",
+              "prefix": "Triggers"
+            },
+            {
+              "kind": "placeholder",
+              "prefix": "Placeholders"
+            }
+          ]
+        }
       ]
     },
     {
@@ -304,7 +411,17 @@
       "javaRoots": [
         "Plugin/src/main/java",
         "Interfaces/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicseasons",
+          "remote": "https://git.lumine.io/mythiccraft/mythicseasons.wiki.git",
+          "branch": "main",
+          "visibility": "public",
+          "baseUrl": "https://wiki.mythiccraft.io/mythicseasons"
+        }
       ]
     }
-  ]
+  ],
+  "taxonomy": "data/tag-taxonomy.json"
 }

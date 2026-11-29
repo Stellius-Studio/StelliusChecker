@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "tags": [
+    { "id": "stellius:combat:damage", "path": ["Combat", "Damage"], "aliases": ["damage"], "description": "Damage-related features." },
+    { "id": "stellius:combat:projectile", "path": ["Combat", "Projectile"], "aliases": ["projectiles"], "description": "Projectile-related features." },
+    { "id": "stellius:movement:teleport", "path": ["Movement", "Teleport"], "aliases": ["teleportation"], "description": "Teleportation features." },
+    { "id": "stellius:effects:particle", "path": ["Effects", "Particle"], "aliases": ["particles"], "description": "Particle effects." },
+    { "id": "stellius:effects:sound", "path": ["Effects", "Sound"], "aliases": ["sounds"], "description": "Sound effects." },
+    { "id": "stellius:world:block", "path": ["World", "Block"], "aliases": ["blocks"], "description": "Block-related features." }
+  ],
+  "mappings": [
+    { "from": "mythic:damage", "to": "stellius:combat:damage" },
+    { "from": "mythic:projectile", "to": "stellius:combat:projectile" },
+    { "from": "mythic:movement:teleport", "to": "stellius:movement:teleport" },
+    { "from": "mythic:effect:particle", "to": "stellius:effects:particle" },
+    { "from": "mythic:effect:sound", "to": "stellius:effects:sound" },
+    { "from": "mythic:block", "to": "stellius:world:block" }
+  ],
+  "symbols": {}
+}

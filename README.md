@@ -55,3 +55,7 @@ The source worker and scheduled-service templates are implemented separately fro
 ## Continuous updates
 
 The source updater, explicit repository registry, per-plugin release isolation, freshness reporting and existing-server service templates are documented in [continuous-updates.md](docs/continuous-updates.md). The service needs an intentional server installation; it does not start as part of installing the VS Code extension. The shared-data producer is ready for staging, while source coverage and consumer migration remain in progress.
+
+## Wiki metadata and tagging
+
+The shared dataset also imports Mythic wiki tag comments and their hierarchy, keeps exact source provenance, and applies the independent Stellius taxonomy in `data/tag-taxonomy.json`. Wiki-only changes invalidate the dataset cache. See [wiki-metadata-and-tags.md](docs/wiki-metadata-and-tags.md) for inputs, collision handling, projections and the real corpus check. Imported tags and local classifications are never written back upstream automatically.

@@ -163,3 +163,26 @@ test('A restarted worker removes its abandoned snapshot before checking the same
   assert.equal(second.sources[0].status, 'current');
   await assert.rejects(fs.stat(orphan), { code: 'ENOENT' });
 });
+
+test('A wiki-only remote commit rebuilds metadata when the Java source has not changed', async t => {
+  const f = await setup(t);
+  await f.repository('code', '@MythicMechanic(name="damage") class Good {}');
+  const wiki = await f.repository('docs', 'class WikiFixture {}');
+  f.registry.sources.pop();
+  await fs.mkdir(path.join(wiki, 'Skills/Mechanics'), { recursive: true });
+  const page = path.join(wiki, 'Skills/Mechanics/Damage.md');
+  await fs.writeFile(page, '<!--tag:Damage-->\n'); f.commit(wiki);
+  f.registry.sources[0].documentation = [{ space: 'mythicmobs', remote: wiki, branch: 'main', visibility: 'public', baseUrl: 'https://wiki.mythiccraft.io/mythicmobs' }];
+  const a = await f.run();
+  assert.equal(a.sources[0].status, 'current');
+  await fs.appendFile(page, '<!--tag:Projectile-->\n'); f.commit(wiki);
+  const b = await f.run();
+  assert.equal(b.sources[0].status, 'current');
+  assert.equal(a.sources[0].head, b.sources[0].head);
+  assert.notEqual(a.sources[0].lastGood.bundle, b.sources[0].lastGood.bundle);
+  assert.notEqual(a.sources[0].documentation[0].revision, b.sources[0].documentation[0].revision);
+  const data = JSON.parse(await fs.readFile(path.join(f.state, 'sources/stellius/code/restricted/releases', b.sources[0].lastGood.bundle, 'dataset.json')));
+  assert.ok(data.components[0].tags.includes('mythic:projectile'));
+  const c = await f.run();
+  assert.equal(c.sources[0].unchanged, true);
+});
