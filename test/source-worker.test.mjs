@@ -67,6 +67,30 @@ test('A taxonomy-only rule change rebuilds tags with the same source revision an
   assert.equal(third.sources[0].unchanged, true);
 });
 
+test('Opted-in wiki tags follow validated releases, recover missing feeds on cache hits, and retain last-good tags on failure', async t => {
+  const f = await setup(t);
+  const code = await f.repository('plugin', '@StelliusTags("combat:damage") @MythicMechanic(name="example") class Example {}');
+  const wiki = await f.repository('docs', 'class Docs {}'); f.registry.sources.pop();
+  await fs.mkdir(path.join(wiki, 'Skills/Mechanics'), { recursive: true });
+  await fs.writeFile(path.join(wiki, 'Skills/Mechanics/example.md'), '# Example\n'); f.commit(wiki);
+  const source = f.registry.sources[0]; source.wikiTags = true;
+  source.documentation = [{ space: 'plugin', remote: wiki, branch: 'main', visibility: 'public', baseUrl: 'https://wiki.example.test/plugin' }];
+  f.registry.taxonomy = 'tags.json';
+  await fs.writeFile(path.join(f.root, 'tags.json'), JSON.stringify({ schemaVersion: 1, tags: [{ id: 'stellius:combat:damage', path: ['Combat', 'Damage'] }] }));
+  const directory = path.join(f.root, 'wiki-tags'), file = path.join(directory, 'stellius/plugin.json');
+  const run = () => updateSources(f.registry, f.root, f.state, { allowLocalRemotes: true, wikiTagsDirectory: directory });
+  assert.equal((await run()).sources[0].status, 'current');
+  const valid = await fs.readFile(file, 'utf8');
+  assert.deepEqual(JSON.parse(valid).documents[0].tags, ['stellius:combat:damage']);
+  await fs.unlink(file); assert.equal((await run()).sources[0].unchanged, true);
+  assert.equal(await fs.readFile(file, 'utf8'), valid);
+  await fs.writeFile(path.join(code, 'src/Example.java'), '@StelliusTags("combat:typo") @MythicMechanic(name="example") class Example {}'); f.commit(code);
+  assert.equal((await run()).sources[0].status, 'blocked');
+  assert.equal(await fs.readFile(file, 'utf8'), valid);
+  source.wikiTags = false; await run();
+  await assert.rejects(fs.readFile(file), { code: 'ENOENT' });
+});
+
 test('Worker reads configured remote branch and preserves unpublished working edits', async t => {
   const f = await setup(t);
   const original = await f.repository('plugin', '@MythicMechanic(name="committed") class Good {}');

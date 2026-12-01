@@ -102,7 +102,9 @@
           "visibility": "restricted",
           "baseUrl": "https://wiki.stellius.studio/starscript"
         }
-      ]
+      ],
+      "triggerProfile": "starscript-v1",
+      "wikiTags": true
     },
     {
       "id": "stellius/starlog",
