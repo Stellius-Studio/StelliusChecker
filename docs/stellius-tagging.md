@@ -73,3 +73,5 @@ Wiki-only revisions, taxonomy edits and parser changes invalidate the worker cac
 ## Initial source audit
 
 A read-only preview of the current local StarScript source extracted 630 component records. The reviewed rules tagged 359 records; 271 remain explicitly unclassified. The taxonomy contains 53 leaf definitions plus 13 parents. No source/wiki tags had yet been authored in those checkouts, and no unknown tag declarations appeared. Five pre-existing unresolved trigger expressions keep this source preview from promotion. This measures the inspected checkout, not a claim that every live plugin or source adapter is complete.
+
+The private collector runtime must retain its own Docker image tag. Pinning only an image ID from a website release fails when website cleanup removes that release's final tag. `deployment/pin-runtime-image.sh existing-image` checks Node and Git, adds a dedicated `stellius-source-runtime` tag, and atomically pins the service to the verified immutable ID. It does not restart the service. Preserve that dedicated tag during host image cleanup.
