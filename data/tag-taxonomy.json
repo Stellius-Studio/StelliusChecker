@@ -1,20 +1,811 @@
 {
   "schemaVersion": 1,
   "tags": [
-    { "id": "stellius:combat:damage", "path": ["Combat", "Damage"], "aliases": ["damage"], "description": "Damage-related features." },
-    { "id": "stellius:combat:projectile", "path": ["Combat", "Projectile"], "aliases": ["projectiles"], "description": "Projectile-related features." },
-    { "id": "stellius:movement:teleport", "path": ["Movement", "Teleport"], "aliases": ["teleportation"], "description": "Teleportation features." },
-    { "id": "stellius:effects:particle", "path": ["Effects", "Particle"], "aliases": ["particles"], "description": "Particle effects." },
-    { "id": "stellius:effects:sound", "path": ["Effects", "Sound"], "aliases": ["sounds"], "description": "Sound effects." },
-    { "id": "stellius:world:block", "path": ["World", "Block"], "aliases": ["blocks"], "description": "Block-related features." }
+    {
+      "id": "stellius:combat:damage",
+      "path": [
+        "Combat",
+        "Damage"
+      ],
+      "aliases": [
+        "damage"
+      ],
+      "description": "Damage-related features."
+    },
+    {
+      "id": "stellius:combat:projectile",
+      "path": [
+        "Combat",
+        "Projectile"
+      ],
+      "aliases": [
+        "projectiles"
+      ],
+      "description": "Projectile-related features."
+    },
+    {
+      "id": "stellius:movement:teleport",
+      "path": [
+        "Movement",
+        "Teleport"
+      ],
+      "aliases": [
+        "teleportation"
+      ],
+      "description": "Teleportation features."
+    },
+    {
+      "id": "stellius:effects:particle",
+      "path": [
+        "Effects",
+        "Particle"
+      ],
+      "aliases": [
+        "particles"
+      ],
+      "description": "Particle effects."
+    },
+    {
+      "id": "stellius:effects:sound",
+      "path": [
+        "Effects",
+        "Sound"
+      ],
+      "aliases": [
+        "sounds"
+      ],
+      "description": "Sound effects."
+    },
+    {
+      "id": "stellius:world:block",
+      "path": [
+        "World",
+        "Block"
+      ],
+      "aliases": [
+        "blocks"
+      ],
+      "description": "Block-related features."
+    },
+    {
+      "id": "stellius:combat:healing",
+      "path": [
+        "Combat",
+        "Healing"
+      ],
+      "aliases": [],
+      "description": "Healing and restoration of health."
+    },
+    {
+      "id": "stellius:combat:status",
+      "path": [
+        "Combat",
+        "Status"
+      ],
+      "aliases": [],
+      "description": "Combat status effects and buffs."
+    },
+    {
+      "id": "stellius:movement:velocity",
+      "path": [
+        "Movement",
+        "Velocity"
+      ],
+      "aliases": [],
+      "description": "Velocity and directional movement."
+    },
+    {
+      "id": "stellius:movement:pathfinding",
+      "path": [
+        "Movement",
+        "Pathfinding"
+      ],
+      "aliases": [],
+      "description": "Navigation and pathfinding."
+    },
+    {
+      "id": "stellius:world:biome",
+      "path": [
+        "World",
+        "Biome"
+      ],
+      "aliases": [],
+      "description": "Biome queries and changes."
+    },
+    {
+      "id": "stellius:world:weather",
+      "path": [
+        "World",
+        "Weather"
+      ],
+      "aliases": [],
+      "description": "Weather conditions and changes."
+    },
+    {
+      "id": "stellius:world:time",
+      "path": [
+        "World",
+        "Time"
+      ],
+      "aliases": [],
+      "description": "World time."
+    },
+    {
+      "id": "stellius:world:generation",
+      "path": [
+        "World",
+        "Generation"
+      ],
+      "aliases": [],
+      "description": "World creation and generation."
+    },
+    {
+      "id": "stellius:world:region",
+      "path": [
+        "World",
+        "Region"
+      ],
+      "aliases": [],
+      "description": "Regions, selections and spatial bounds."
+    },
+    {
+      "id": "stellius:world:structure",
+      "path": [
+        "World",
+        "Structure"
+      ],
+      "aliases": [],
+      "description": "Saving, loading and placing structures."
+    },
+    {
+      "id": "stellius:entity:lifecycle",
+      "path": [
+        "Entity",
+        "Lifecycle"
+      ],
+      "aliases": [],
+      "description": "Entity creation, removal and lifecycle."
+    },
+    {
+      "id": "stellius:entity:state",
+      "path": [
+        "Entity",
+        "State"
+      ],
+      "aliases": [],
+      "description": "Entity state and snapshots."
+    },
+    {
+      "id": "stellius:entity:appearance",
+      "path": [
+        "Entity",
+        "Appearance"
+      ],
+      "aliases": [],
+      "description": "Entity appearance."
+    },
+    {
+      "id": "stellius:entity:attributes",
+      "path": [
+        "Entity",
+        "Attributes"
+      ],
+      "aliases": [],
+      "description": "Entity attributes and properties."
+    },
+    {
+      "id": "stellius:items:inventory",
+      "path": [
+        "Items",
+        "Inventory"
+      ],
+      "aliases": [],
+      "description": "Inventory contents, slots and transfers."
+    },
+    {
+      "id": "stellius:items:metadata",
+      "path": [
+        "Items",
+        "Metadata"
+      ],
+      "aliases": [],
+      "description": "Item components and metadata."
+    },
+    {
+      "id": "stellius:items:appearance",
+      "path": [
+        "Items",
+        "Appearance"
+      ],
+      "aliases": [],
+      "description": "Item appearance and tooltips."
+    },
+    {
+      "id": "stellius:items:crafting",
+      "path": [
+        "Items",
+        "Crafting"
+      ],
+      "aliases": [],
+      "description": "Recipes and crafting."
+    },
+    {
+      "id": "stellius:items:enchanting",
+      "path": [
+        "Items",
+        "Enchanting"
+      ],
+      "aliases": [],
+      "description": "Item enchantments."
+    },
+    {
+      "id": "stellius:items:loot",
+      "path": [
+        "Items",
+        "Loot"
+      ],
+      "aliases": [],
+      "description": "Loot, drops and rewards."
+    },
+    {
+      "id": "stellius:player:permissions",
+      "path": [
+        "Player",
+        "Permissions"
+      ],
+      "aliases": [],
+      "description": "Player permissions and access."
+    },
+    {
+      "id": "stellius:player:session",
+      "path": [
+        "Player",
+        "Session"
+      ],
+      "aliases": [],
+      "description": "Joining, leaving and player sessions."
+    },
+    {
+      "id": "stellius:player:client",
+      "path": [
+        "Player",
+        "Client"
+      ],
+      "aliases": [],
+      "description": "Client capabilities and player-specific client state."
+    },
+    {
+      "id": "stellius:effects:animation",
+      "path": [
+        "Effects",
+        "Animation"
+      ],
+      "aliases": [],
+      "description": "Visual animations and models."
+    },
+    {
+      "id": "stellius:effects:message",
+      "path": [
+        "Effects",
+        "Message"
+      ],
+      "aliases": [],
+      "description": "Chat, titles and displayed messages."
+    },
+    {
+      "id": "stellius:data:variable",
+      "path": [
+        "Data",
+        "Variable"
+      ],
+      "aliases": [],
+      "description": "Variables and named values."
+    },
+    {
+      "id": "stellius:data:persistence",
+      "path": [
+        "Data",
+        "Persistence"
+      ],
+      "aliases": [],
+      "description": "Files, databases and persisted data."
+    },
+    {
+      "id": "stellius:data:collection",
+      "path": [
+        "Data",
+        "Collection"
+      ],
+      "aliases": [],
+      "description": "Lists and structured collections."
+    },
+    {
+      "id": "stellius:data:expression",
+      "path": [
+        "Data",
+        "Expression"
+      ],
+      "aliases": [],
+      "description": "Expressions and value calculations."
+    },
+    {
+      "id": "stellius:data:metadata",
+      "path": [
+        "Data",
+        "Metadata"
+      ],
+      "aliases": [],
+      "description": "Metadata and NBT values."
+    },
+    {
+      "id": "stellius:scripting:event",
+      "path": [
+        "Scripting",
+        "Event"
+      ],
+      "aliases": [],
+      "description": "Event-driven execution."
+    },
+    {
+      "id": "stellius:scripting:schedule",
+      "path": [
+        "Scripting",
+        "Schedule"
+      ],
+      "aliases": [],
+      "description": "Timers and scheduled execution."
+    },
+    {
+      "id": "stellius:scripting:command",
+      "path": [
+        "Scripting",
+        "Command"
+      ],
+      "aliases": [],
+      "description": "Command registration and execution."
+    },
+    {
+      "id": "stellius:scripting:function",
+      "path": [
+        "Scripting",
+        "Function"
+      ],
+      "aliases": [],
+      "description": "Reusable functions and return values."
+    },
+    {
+      "id": "stellius:scripting:integration",
+      "path": [
+        "Scripting",
+        "Integration"
+      ],
+      "aliases": [],
+      "description": "Communication with other services and plugins."
+    },
+    {
+      "id": "stellius:scripting:java",
+      "path": [
+        "Scripting",
+        "Java"
+      ],
+      "aliases": [],
+      "description": "Java reflection and Java scripting."
+    },
+    {
+      "id": "stellius:ui:menu",
+      "path": [
+        "UI",
+        "Menu"
+      ],
+      "aliases": [],
+      "description": "Menus and graphical inventory interfaces."
+    },
+    {
+      "id": "stellius:ui:tablist",
+      "path": [
+        "UI",
+        "Tablist"
+      ],
+      "aliases": [],
+      "description": "Player-list overlays."
+    },
+    {
+      "id": "stellius:ui:scoreboard",
+      "path": [
+        "UI",
+        "Scoreboard"
+      ],
+      "aliases": [],
+      "description": "Scoreboards and sidebars."
+    },
+    {
+      "id": "stellius:ui:hud",
+      "path": [
+        "UI",
+        "HUD"
+      ],
+      "aliases": [],
+      "description": "Heads-up display elements."
+    },
+    {
+      "id": "stellius:progression:achievement",
+      "path": [
+        "Progression",
+        "Achievement"
+      ],
+      "aliases": [],
+      "description": "Advancements and achievements."
+    },
+    {
+      "id": "stellius:progression:quest",
+      "path": [
+        "Progression",
+        "Quest"
+      ],
+      "aliases": [],
+      "description": "Quest and objective progress."
+    },
+    {
+      "id": "stellius:progression:experience",
+      "path": [
+        "Progression",
+        "Experience"
+      ],
+      "aliases": [],
+      "description": "Experience and levels."
+    },
+    {
+      "id": "stellius:economy:currency",
+      "path": [
+        "Economy",
+        "Currency"
+      ],
+      "aliases": [],
+      "description": "Balances and currencies."
+    },
+    {
+      "id": "stellius:economy:trade",
+      "path": [
+        "Economy",
+        "Trade"
+      ],
+      "aliases": [],
+      "description": "Trading and transactions."
+    },
+    {
+      "id": "stellius:server:administration",
+      "path": [
+        "Server",
+        "Administration"
+      ],
+      "aliases": [],
+      "description": "Server administration and management."
+    },
+    {
+      "id": "stellius:server:network",
+      "path": [
+        "Server",
+        "Network"
+      ],
+      "aliases": [],
+      "description": "Cross-server communication and connectivity."
+    }
   ],
   "mappings": [
-    { "from": "mythic:damage", "to": "stellius:combat:damage" },
-    { "from": "mythic:projectile", "to": "stellius:combat:projectile" },
-    { "from": "mythic:movement:teleport", "to": "stellius:movement:teleport" },
-    { "from": "mythic:effect:particle", "to": "stellius:effects:particle" },
-    { "from": "mythic:effect:sound", "to": "stellius:effects:sound" },
-    { "from": "mythic:block", "to": "stellius:world:block" }
+    {
+      "from": "mythic:damage",
+      "to": "stellius:combat:damage"
+    },
+    {
+      "from": "mythic:projectile",
+      "to": "stellius:combat:projectile"
+    },
+    {
+      "from": "mythic:movement:teleport",
+      "to": "stellius:movement:teleport"
+    },
+    {
+      "from": "mythic:effect:particle",
+      "to": "stellius:effects:particle"
+    },
+    {
+      "from": "mythic:effect:sound",
+      "to": "stellius:effects:sound"
+    },
+    {
+      "from": "mythic:block",
+      "to": "stellius:world:block"
+    }
   ],
-  "symbols": {}
+  "symbols": {},
+  "rules": [
+    {
+      "id": "starscript-admin",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.admin.",
+      "tags": [
+        "stellius:server:administration"
+      ]
+    },
+    {
+      "id": "starscript-advancement",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.advancement.",
+      "tags": [
+        "stellius:progression:achievement"
+      ]
+    },
+    {
+      "id": "starscript-block",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.block.",
+      "tags": [
+        "stellius:world:block"
+      ]
+    },
+    {
+      "id": "starscript-blockstate",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.blockstate.",
+      "tags": [
+        "stellius:world:block"
+      ]
+    },
+    {
+      "id": "starscript-entitysnapshot",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.entitysnapshot.",
+      "tags": [
+        "stellius:entity:state"
+      ]
+    },
+    {
+      "id": "starscript-entitystate",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.entitystate.",
+      "tags": [
+        "stellius:entity:state"
+      ]
+    },
+    {
+      "id": "starscript-fastboard",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.fastboard.",
+      "tags": [
+        "stellius:ui:scoreboard"
+      ]
+    },
+    {
+      "id": "starscript-file",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.file.",
+      "tags": [
+        "stellius:data:persistence"
+      ]
+    },
+    {
+      "id": "starscript-gui",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.gui.",
+      "tags": [
+        "stellius:ui:menu"
+      ]
+    },
+    {
+      "id": "starscript-itemcomponent",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.itemcomponent.",
+      "tags": [
+        "stellius:items:metadata"
+      ]
+    },
+    {
+      "id": "starscript-itemcosmetic",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.itemcosmetic.",
+      "tags": [
+        "stellius:items:appearance"
+      ]
+    },
+    {
+      "id": "starscript-loot",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.loot.",
+      "tags": [
+        "stellius:items:loot"
+      ]
+    },
+    {
+      "id": "starscript-metadata",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.metadata.",
+      "tags": [
+        "stellius:data:metadata"
+      ]
+    },
+    {
+      "id": "starscript-nbt",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.nbt.",
+      "tags": [
+        "stellius:data:metadata"
+      ]
+    },
+    {
+      "id": "starscript-mongovar",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.mongovar.",
+      "tags": [
+        "stellius:data:variable",
+        "stellius:data:persistence"
+      ]
+    },
+    {
+      "id": "starscript-redisvar",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.redisvar.",
+      "tags": [
+        "stellius:data:variable",
+        "stellius:data:persistence"
+      ]
+    },
+    {
+      "id": "starscript-sqlvar",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.sqlvar.",
+      "tags": [
+        "stellius:data:variable",
+        "stellius:data:persistence"
+      ]
+    },
+    {
+      "id": "starscript-recipe",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.recipe.",
+      "tags": [
+        "stellius:items:crafting"
+      ]
+    },
+    {
+      "id": "starscript-reflect",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.reflect.",
+      "tags": [
+        "stellius:scripting:java"
+      ]
+    },
+    {
+      "id": "starscript-region",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.region.",
+      "tags": [
+        "stellius:world:region"
+      ]
+    },
+    {
+      "id": "starscript-scoreboard",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.scoreboard.",
+      "tags": [
+        "stellius:ui:scoreboard"
+      ]
+    },
+    {
+      "id": "starscript-structure",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.structure.",
+      "tags": [
+        "stellius:world:structure"
+      ]
+    },
+    {
+      "id": "starscript-tablist",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.tablist.",
+      "tags": [
+        "stellius:ui:tablist"
+      ]
+    },
+    {
+      "id": "starscript-worldgen",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.mechanic.worldgen.",
+      "tags": [
+        "stellius:world"
+      ]
+    },
+    {
+      "id": "starscript-biomes",
+      "source": "stellius/starscript",
+      "kinds": [
+        "mechanic"
+      ],
+      "classPrefix": "com.stelliusstudio.starscript.worldgen.biome.",
+      "tags": [
+        "stellius:world:biome"
+      ]
+    },
+    {
+      "id": "starscript-events",
+      "source": "stellius/starscript",
+      "kinds": [
+        "trigger"
+      ],
+      "tags": [
+        "stellius:scripting:event"
+      ]
+    }
+  ]
 }

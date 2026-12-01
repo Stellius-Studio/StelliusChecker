@@ -48,6 +48,25 @@ test('One broken plugin does not stop another; unchanged inputs are not rebuilt'
   assert.equal(third.sources[0].status, 'blocked');
 });
 
+test('A taxonomy-only rule change rebuilds tags with the same source revision and then caches the result', async t => {
+  const f = await setup(t);
+  await f.repository('plugin', '@MythicMechanic(name="example") class Example {}');
+  f.registry.taxonomy = 'tags.json';
+  const taxonomy = { schemaVersion: 1, tags: [{ id: 'stellius:combat:damage', path: ['Combat', 'Damage'] }], rules: [] };
+  await fs.writeFile(path.join(f.root, 'tags.json'), JSON.stringify(taxonomy));
+  const first = await f.run();
+  assert.equal(first.sources[0].status, 'current');
+  taxonomy.rules.push({ id: 'reviewed-plugin', source: 'stellius/plugin', kinds: ['mechanic'], tags: ['stellius:combat:damage'] });
+  await fs.writeFile(path.join(f.root, 'tags.json'), JSON.stringify(taxonomy));
+  const second = await f.run();
+  assert.equal(second.sources[0].head, first.sources[0].head);
+  assert.notEqual(second.sources[0].lastGood.bundle, first.sources[0].lastGood.bundle);
+  const dataset = JSON.parse(await fs.readFile(path.join(f.state, 'sources/stellius/plugin/restricted/releases', second.sources[0].lastGood.bundle, 'dataset.json')));
+  assert.ok(dataset.components[0].tags.includes('stellius:combat:damage'));
+  const third = await f.run();
+  assert.equal(third.sources[0].unchanged, true);
+});
+
 test('Worker reads configured remote branch and preserves unpublished working edits', async t => {
   const f = await setup(t);
   const original = await f.repository('plugin', '@MythicMechanic(name="committed") class Good {}');

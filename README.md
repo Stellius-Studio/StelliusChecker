@@ -2,6 +2,8 @@
 
 Shared source metadata builder for Stellius Wiki, the existing MythicScribe fork, and the standalone StelliusScribe companion. The command-line tool and VS Code commands call the same Java syntax-tree extractor.
 
+Stellius has its own controlled taxonomy, source/wiki declarations, reviewed automatic rules and coverage reporting. See [Stellius tagging](docs/stellius-tagging.md); use `npm run tags -- inventory` to browse the vocabulary.
+
 ## Build a preview
 
 Requires Node 20+ and Git. Copy `dataset.registry.example.json` to `dataset.registry.local.json` and set the repository paths. Paths are relative to the registry file. List only the active Java source roots, excluding archives and generated copies.

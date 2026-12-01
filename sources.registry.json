@@ -12,6 +12,15 @@
         "addons/minst-map/src/main/java",
         "addons/minst-race-addon/src/main/java",
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "mythicinstances",
+          "remote": "https://github.com/Stellius-Studio/MythicInstances.git",
+          "branch": "wiki",
+          "visibility": "restricted",
+          "baseUrl": "https://wiki.stellius.studio/mythicinstances"
+        }
       ]
     },
     {
@@ -84,6 +93,15 @@
       "visibility": "restricted",
       "javaRoots": [
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "starscript",
+          "remote": "https://github.com/Stellius-Studio/StarScript.git",
+          "branch": "wiki",
+          "visibility": "restricted",
+          "baseUrl": "https://wiki.stellius.studio/starscript"
+        }
       ]
     },
     {
@@ -133,6 +151,15 @@
         "CelestialChat/common/src/main/java",
         "CelestialChat/paper/src/main/java",
         "CelestialChat/velocity/src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "celestialchat",
+          "remote": "https://github.com/Stellius-Studio/CelestialChat.git",
+          "branch": "wiki",
+          "visibility": "restricted",
+          "baseUrl": "https://wiki.stellius.studio/celestialchat"
+        }
       ]
     },
     {
@@ -153,6 +180,15 @@
       "visibility": "restricted",
       "javaRoots": [
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "vendorstar",
+          "remote": "https://github.com/Stellius-Studio/VendorStar.git",
+          "branch": "wiki",
+          "visibility": "restricted",
+          "baseUrl": "https://wiki.stellius.studio/vendorstar"
+        }
       ]
     },
     {
@@ -163,6 +199,15 @@
       "visibility": "restricted",
       "javaRoots": [
         "src/main/java"
+      ],
+      "documentation": [
+        {
+          "space": "tombstar",
+          "remote": "https://github.com/Stellius-Studio/TombStar.git",
+          "branch": "wiki",
+          "visibility": "restricted",
+          "baseUrl": "https://wiki.stellius.studio/tombstar"
+        }
       ]
     },
     {

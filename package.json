@@ -2,7 +2,7 @@
   "name": "stellius-checker",
   "displayName": "StelliusChecker",
   "description": "Builds versioned source metadata for Stellius Wiki and Scribe.",
-  "version": "0.3.0-dev",
+  "version": "0.4.0-dev",
   "publisher": "stelliusstudio",
   "engines": {
     "vscode": "^1.93.0"
@@ -58,6 +58,7 @@
     }
   },
   "scripts": {
+    "tags": "node scripts/tags.mjs",
     "compile": "tsc -p . && esbuild lib/dataset.mjs --bundle --platform=node --target=node20 --format=cjs --outfile=out/dataset.cjs",
     "generate": "node scripts/generate-dataset.mjs",
     "test": "node --test test/*.test.mjs",
