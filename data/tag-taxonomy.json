@@ -489,6 +489,102 @@
       ],
       "aliases": [],
       "description": "Cross-server communication and connectivity."
+    },
+    {
+      "id": "stellius:documentation:guide",
+      "path": [
+        "Documentation",
+        "Guide"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:documentation:api",
+      "path": [
+        "Documentation",
+        "API"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:mechanic",
+      "path": [
+        "Reference",
+        "Mechanic"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:condition",
+      "path": [
+        "Reference",
+        "Condition"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:targeter",
+      "path": [
+        "Reference",
+        "Targeter"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:trigger",
+      "path": [
+        "Reference",
+        "Trigger"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:placeholder",
+      "path": [
+        "Reference",
+        "Placeholder"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:ai-goal",
+      "path": [
+        "Reference",
+        "AI-Goal"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:ai-target",
+      "path": [
+        "Reference",
+        "AI-Target"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:reference:aura-component",
+      "path": [
+        "Reference",
+        "Aura-Component"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:effects:model",
+      "path": [
+        "Effects",
+        "Model"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
+    },
+    {
+      "id": "stellius:effects:potion",
+      "path": [
+        "Effects",
+        "Potion"
+      ],
+      "description": "Documentation classified from explicit wiki metadata or a reviewed path rule."
     }
   ],
   "mappings": [
@@ -515,6 +611,54 @@
     {
       "from": "mythic:block",
       "to": "stellius:world:block"
+    },
+    {
+      "from": "mythic:world",
+      "to": "stellius:world"
+    },
+    {
+      "from": "mythic:movement",
+      "to": "stellius:movement"
+    },
+    {
+      "from": "mythic:effect",
+      "to": "stellius:effects"
+    },
+    {
+      "from": "mythic:item",
+      "to": "stellius:items"
+    },
+    {
+      "from": "mythic:inventory",
+      "to": "stellius:items:inventory"
+    },
+    {
+      "from": "mythic:scoreboard",
+      "to": "stellius:ui:scoreboard"
+    },
+    {
+      "from": "mythic:message",
+      "to": "stellius:effects:message"
+    },
+    {
+      "from": "mythic:variable",
+      "to": "stellius:data:variable"
+    },
+    {
+      "from": "mythic:experience",
+      "to": "stellius:progression:experience"
+    },
+    {
+      "from": "mythic:event",
+      "to": "stellius:scripting:event"
+    },
+    {
+      "from": "mythic:disguise",
+      "to": "stellius:entity:appearance"
+    },
+    {
+      "from": "mythic:attribute",
+      "to": "stellius:entity:attributes"
     }
   ],
   "symbols": {},
@@ -805,6 +949,226 @@
       ],
       "tags": [
         "stellius:scripting:event"
+      ]
+    }
+  ],
+  "documentRules": [
+    {
+      "id": "reference-mechanic",
+      "prefixes": [
+        "mechanics",
+        "skills/mechanics"
+      ],
+      "tags": [
+        "stellius:reference:mechanic"
+      ]
+    },
+    {
+      "id": "reference-condition",
+      "prefixes": [
+        "conditions",
+        "skills/conditions"
+      ],
+      "tags": [
+        "stellius:reference:condition"
+      ]
+    },
+    {
+      "id": "reference-targeter",
+      "prefixes": [
+        "targeters",
+        "skills/targeters"
+      ],
+      "tags": [
+        "stellius:reference:targeter"
+      ]
+    },
+    {
+      "id": "reference-trigger",
+      "prefixes": [
+        "triggers",
+        "skills/triggers"
+      ],
+      "tags": [
+        "stellius:reference:trigger"
+      ]
+    },
+    {
+      "id": "reference-placeholder",
+      "prefixes": [
+        "placeholders",
+        "skills/placeholders"
+      ],
+      "tags": [
+        "stellius:reference:placeholder"
+      ]
+    },
+    {
+      "id": "reference-ai-goal",
+      "prefixes": [
+        "mobs/ai/goals",
+        "mobs/custom-ai/ai-goal-selectors"
+      ],
+      "tags": [
+        "stellius:reference:ai-goal"
+      ]
+    },
+    {
+      "id": "reference-ai-target",
+      "prefixes": [
+        "mobs/ai/targets",
+        "mobs/custom-ai/ai-target-selectors"
+      ],
+      "tags": [
+        "stellius:reference:ai-target"
+      ]
+    },
+    {
+      "id": "reference-aura-component",
+      "prefixes": [
+        "skills/mechanics/auracomponents"
+      ],
+      "tags": [
+        "stellius:reference:aura-component"
+      ]
+    },
+    {
+      "id": "wiki-guides",
+      "prefixes": [
+        "guides",
+        "getting-started"
+      ],
+      "tags": [
+        "stellius:documentation:guide"
+      ]
+    },
+    {
+      "id": "wiki-api",
+      "prefixes": [
+        "api"
+      ],
+      "tags": [
+        "stellius:documentation:api"
+      ],
+      "files": [
+        "api.md"
+      ]
+    },
+    {
+      "id": "wiki-items",
+      "prefixes": [
+        "items"
+      ],
+      "tags": [
+        "stellius:items"
+      ]
+    },
+    {
+      "id": "wiki-recipes",
+      "prefixes": [
+        "recipes"
+      ],
+      "tags": [
+        "stellius:items:crafting"
+      ]
+    },
+    {
+      "id": "mythic-particles",
+      "prefixes": [
+        "skills/mechanics/particle"
+      ],
+      "tags": [
+        "stellius:effects:particle"
+      ],
+      "space": "mythicmobs"
+    },
+    {
+      "id": "mythic-drops",
+      "prefixes": [
+        "drops"
+      ],
+      "tags": [
+        "stellius:items:loot"
+      ],
+      "space": "mythicmobs"
+    },
+    {
+      "id": "modelengine-modeling",
+      "prefixes": [
+        "modeling"
+      ],
+      "tags": [
+        "stellius:effects:model"
+      ],
+      "space": "modelengine"
+    },
+    {
+      "id": "achievements-criteria",
+      "prefixes": [
+        "criteria"
+      ],
+      "tags": [
+        "stellius:progression:achievement"
+      ],
+      "space": "mythicachievements"
+    },
+    {
+      "id": "enchants-enchants",
+      "prefixes": [
+        "enchants"
+      ],
+      "tags": [
+        "stellius:items:enchanting"
+      ],
+      "space": "mythicenchants"
+    },
+    {
+      "id": "instances-structures",
+      "prefixes": [
+        "features/structure-animation",
+        "features/structure-layouts",
+        "features/populator"
+      ],
+      "tags": [
+        "stellius:world:structure"
+      ],
+      "space": "mythicinstances"
+    },
+    {
+      "id": "visuals-menus",
+      "prefixes": [
+        "features/menus"
+      ],
+      "tags": [
+        "stellius:ui:menu"
+      ],
+      "space": "mythicvisuals",
+      "files": [
+        "menu-layout.md"
+      ]
+    },
+    {
+      "id": "visuals-huds",
+      "prefixes": [
+        "features/huds"
+      ],
+      "tags": [
+        "stellius:ui:hud"
+      ],
+      "space": "mythicvisuals",
+      "files": [
+        "hud-depth.md"
+      ]
+    },
+    {
+      "id": "potions-overview",
+      "prefixes": [],
+      "tags": [
+        "stellius:effects:potion"
+      ],
+      "space": "mythicpotions",
+      "files": [
+        "index.md"
       ]
     }
   ]

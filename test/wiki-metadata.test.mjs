@@ -152,3 +152,36 @@ test('Wiki-only edits change the dataset input hash and all consumer projections
   assert.equal(b.documents.find(d => d.provenance.path === 'Skills/Tags/Legacy.md').provenance.contentHash, hash(legacy));
   await assert.rejects(publishBundle(b, path.join(root, 'out')), /local changes/);
 });
+
+
+test('Reviewed document rules classify unbound wiki pages independently of Java extraction', () => {
+  const origin = { ...provenance, space: 'other', path: 'Guides/Setup.md' };
+  const doc = { ...document('Setup guide', origin), space: 'other', binding: null };
+  const policy = { schemaVersion: 1, tags: [{ id: 'stellius:documentation:guide', path: ['Documentation', 'Guide'] }],
+    documentRules: [{ id: 'guides', prefixes: ['guides'], tags: ['stellius:documentation:guide'] }] };
+  const result = enrichMetadata([], [doc], policy, { path: 'data/tag-taxonomy.json' });
+  assert.deepEqual(doc.tags, ['stellius:documentation:guide']);
+  assert.equal(doc.tagClaims[0].provenance.extractor, 'document-tag-rule');
+  assert.equal(result.tagCoverage[0].taggedDocuments, 1);
+  for (const update of [{ space: 'unrelated' }, { prefixes: ['guides-other'] }, { prefixes: [], files: ['setup.md'] }]) {
+    const fresh = { ...document('Setup guide', origin), space: 'other', binding: null };
+    enrichMetadata([], [fresh], { ...policy, documentRules: [{ ...policy.documentRules[0], ...update }] });
+    assert.deepEqual(fresh.tags, []);
+  }
+  for (const update of [{ prefixes: ['../guides'] }, { tags: ['stellius:unknown'] }, { prefixes: [] }]) {
+    assert.throws(() => enrichMetadata([], [], { ...policy, documentRules: [{ ...policy.documentRules[0], ...update }] }), /Invalid document tag rule/);
+  }
+});
+
+
+test('Document-derived tags reach only uniquely bound components with rule provenance', () => {
+  const d = { ...document('Damage description'), space: 'mythicmobs' }, c = component();
+  const policy = { schemaVersion: 1, tags: [{ id: 'stellius:reference:mechanic', path: ['Reference', 'Mechanic'] }],
+    documentRules: [{ id: 'mechanics', space: 'mythicmobs', prefixes: ['skills/mechanics'], tags: ['stellius:reference:mechanic'] }] };
+  enrichMetadata([c], [d], policy);
+  assert.ok(c.tags.includes('stellius:reference:mechanic'));
+  assert.equal(c.tagClaims[0].provenance.extractor, 'document-tag-rule');
+  const ambiguous = component(), duplicate = component();
+  enrichMetadata([ambiguous, duplicate], [{ ...document('Damage description'), space: 'mythicmobs' }], policy);
+  assert.equal(ambiguous.tags.includes('stellius:reference:mechanic'), false);
+});

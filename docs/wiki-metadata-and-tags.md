@@ -52,3 +52,9 @@ The existing Scribe can load the normal custom-dataset bundle. Tag filtering in 
 ## Corpus check
 
 A clean MythicMobs mirror at `cb1cfea3a6ab819001a434b39e3fc4fde4460fb5` contains 988 Markdown files, 262 tagged documents and 327 imported claims across 38 Mythic tag definitions. The combined Java/wiki preview binds 575 documents and attaches editorial tags to 240 source records. The initial Stellius taxonomy contributes ten definitions including its parents. The preview retains six existing source errors (five duplicate IDs and an empty alias), 22 unmatched/ambiguous tagged bindings and two legacy-encoding warnings. It remains a preview rather than bypassing those validation errors.
+
+## Wiki-wide document rules
+
+`data/tag-taxonomy.json` also owns `documentRules`: unique IDs, lowercase root-relative `prefixes`, optional exact `files`, optional `space`, and known Stellius `tags`. Matching is case-insensitive on page paths and respects directory boundaries. Rules classify documents even without matching Java components. A uniquely bound component receives the document claims; provenance identifies the rule and original page. Explicit `symbols` exclusions can suppress derived claims, while authored and imported claims remain intact.
+
+Wiki search consumes a generated projection of this policy and reads Mythic comments directly, so blocked code partitions do not prevent wiki tags updating. The projection excludes Java package rules, symbol overrides and source paths. Regenerate it with the wiki repository's `scripts/export-tagging-policy.mjs` when changing the reviewed taxonomy. Ordinary wiki updates apply the deployed policy automatically.
