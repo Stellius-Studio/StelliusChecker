@@ -84,7 +84,8 @@
             }
           ]
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "stellius/starscript",
