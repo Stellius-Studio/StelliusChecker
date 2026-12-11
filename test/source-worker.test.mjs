@@ -115,7 +115,7 @@ test('A later extraction failure preserves the last-good dataset', async t => {
   assert.equal(await fs.readFile(pointer, 'utf8'), active);
 });
 
-test('Rewritten remote history requires review and preserves the active feed', async t => {
+test('Rewritten remote history is accepted and replaces the active feed', async t => {
   const f = await setup(t);
   const original = await f.repository('plugin', '@MythicMechanic(name="old") class Good {}');
   const first = await f.run();
@@ -123,9 +123,8 @@ test('Rewritten remote history requires review and preserves the active feed', a
   f.git(original, ['add', '.']);
   f.git(original, ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--amend', '--quiet', '-m', 'Rewritten source']);
   const second = await f.run();
-  assert.equal(second.sources[0].status, 'failed');
-  assert.match(second.sources[0].reason, /history was rewritten/);
-  assert.deepEqual(second.sources[0].lastGood, first.sources[0].lastGood);
+  assert.equal(second.sources[0].status, 'current');
+  assert.notEqual(second.sources[0].lastGood.revision, first.sources[0].lastGood.revision);
 });
 
 test('Repositories without a supported source adapter remain visible and synchronized', async t => {
