@@ -85,8 +85,10 @@ test('Opted-in wiki tags follow validated releases, recover missing feeds on cac
   const componentsFile = path.join(directory, 'stellius/plugin.components.json');
   const feed = JSON.parse(await fs.readFile(componentsFile, 'utf8'));
   assert.equal(feed.space, 'plugin');
+  assert.deepEqual(feed.components[0].tags, ['stellius:combat:damage']);
+  assert.ok(feed.tagDefinitions.some(d => d.id === 'stellius:combat:damage' && d.label));
   assert.deepEqual(feed.components.map(c => [c.kind, c.name]), [['mechanic', 'example']]);
-  assert.deepEqual(Object.keys(feed.components[0]).sort(), ['aliases', 'attributes', 'description', 'kind', 'name']);
+  assert.deepEqual(Object.keys(feed.components[0]).sort(), ['aliases', 'attributes', 'description', 'kind', 'name', 'tags']);
   await fs.unlink(file); assert.equal((await run()).sources[0].unchanged, true);
   assert.equal(await fs.readFile(file, 'utf8'), valid);
   await fs.writeFile(path.join(code, 'src/Example.java'), 'class Example {'); f.commit(code);
