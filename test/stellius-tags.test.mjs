@@ -158,11 +158,10 @@ test('Source and wiki tags survive the full builder and both projections; a late
   assert.deepEqual(output['mythicscribe/stellius/example/mechanic.json'][0].wiki_tags, []);
   assert.equal(output['metadata.json'].tagCoverage[0].declared, 1);
   const out = path.join(root, 'out'); await publishBundle(valid, out);
-  const active = await fs.readFile(path.join(out, 'latest.json'), 'utf8');
   await fs.writeFile(markdown, '<!--stellius-tags:effects:typo-->\n'); commit('wiki');
   const invalid = await buildDataset(config, root);
-  assert.equal(invalid.complete, false);
+  // An unknown tag is reported and left unresolved; it no longer holds the whole dataset back.
+  assert.equal(invalid.complete, true);
   assert.equal(invalid.tagCoverage[0].unresolvedDocuments, 1);
-  await assert.rejects(publishBundle(invalid, out), /publication refused/);
-  assert.equal(await fs.readFile(path.join(out, 'latest.json'), 'utf8'), active);
+  assert.ok(invalid.diagnostics.some(d => d.code === 'unknown-stellius-tag'));
 });

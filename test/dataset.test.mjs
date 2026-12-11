@@ -144,7 +144,7 @@ test('Changed source bytes change input hash even when HEAD stays the same; dirt
   assert.equal(await fs.readFile(path.join(f.output, 'latest.json'), 'utf8'), pointer);
 });
 
-test('Broken Java and duplicate declarations block activation and preserve the last good release', async t => {
+test('Broken Java blocks activation and preserves the last good release; duplicate declarations are reported but do not block', async t => {
   const f = await fixture(t);
   const good = await buildDataset(f.config, f.directory);
   await publishBundle(good, f.output);
@@ -156,6 +156,11 @@ test('Broken Java and duplicate declarations block activation and preserve the l
   assert.ok(bad.diagnostics.some(d => d.code === 'java-parse-failed'));
   assert.ok(bad.diagnostics.some(d => d.code === 'duplicate-symbol'));
   await assert.rejects(publishBundle(bad, f.output), /publication refused/);
+  await fs.rm(path.join(f.repository, 'src', 'Broken.java'));
+  const duplicatesOnly = await buildDataset(f.config, f.directory);
+  assert.equal(duplicatesOnly.complete, true);
+  assert.ok(duplicatesOnly.diagnostics.some(d => d.code === 'duplicate-symbol'));
+  await fs.writeFile(path.join(f.repository, 'src', 'Broken.java'), 'class Broken {');
   await publishBundle(bad, f.output, { preview: true });
   assert.equal(await fs.readFile(path.join(f.output, 'latest.json'), 'utf8'), pointer);
 });

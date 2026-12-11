@@ -31,7 +31,7 @@ async function setup(t) {
 
 test('One broken plugin does not stop another; unchanged inputs are not rebuilt', async t => {
   const f = await setup(t);
-  await f.repository('broken', '@MythicMechanic(name=Unknown.VALUE) class Broken {}');
+  await f.repository('broken', 'class Broken {');
   const good = await f.repository('good', '@MythicMechanic(name="first") class Good {}');
   const first = await f.run();
   assert.deepEqual(first.sources.map(s => s.status), ['blocked', 'current']);
@@ -84,7 +84,7 @@ test('Opted-in wiki tags follow validated releases, recover missing feeds on cac
   assert.deepEqual(JSON.parse(valid).documents[0].tags, ['stellius:combat:damage']);
   await fs.unlink(file); assert.equal((await run()).sources[0].unchanged, true);
   assert.equal(await fs.readFile(file, 'utf8'), valid);
-  await fs.writeFile(path.join(code, 'src/Example.java'), '@StelliusTags("combat:typo") @MythicMechanic(name="example") class Example {}'); f.commit(code);
+  await fs.writeFile(path.join(code, 'src/Example.java'), 'class Example {'); f.commit(code);
   assert.equal((await run()).sources[0].status, 'blocked');
   assert.equal(await fs.readFile(file, 'utf8'), valid);
   source.wikiTags = false; await run();
