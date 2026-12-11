@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { extractJava, configReads } from '../lib/java-extractor.mjs';
+import { followSkillLine } from '../lib/dataset.mjs';
 
 const origin = { source: 'test', revision: 'r', dirty: false, path: 'Demo.java' };
 
@@ -49,4 +50,37 @@ public class Demo {
 }`, origin);
   assert.equal(components[0].attributes.length, 1);
   assert.equal(components[0].attributes[0].description, 'How hard');
+});
+
+test('A default that is a method call still yields the argument, with no default shown', () => {
+  const reads = configReads('config.getString(new String[]{"rolling", "roll"}, preset.value("rolling", null)); config.getInteger(new String[]{"count"}, 3);');
+  assert.deepEqual(reads.map(r => [r.names, r.default]), [[['rolling', 'roll'], ''], [['count'], '3']]);
+});
+
+test('Arguments read by a helper class that is handed the skill line are added to the component', () => {
+  const component = extractJava(`
+package demo;
+@MythicMechanic(name = "ballistic")
+public class BallisticMechanic {
+  BallisticMechanic(MythicMechanicLoadEvent event) {
+    this.options = new BallisticOptions(event.getConfig());
+    this.extra = new Unrelated(42);
+  }
+}`, origin);
+  const helper = extractJava(`
+package demo;
+class BallisticOptions {
+  BallisticOptions(MythicLineConfig config) {
+    this.v = config.getPlaceholderDouble(new String[]{"velocity", "v"}, 30);
+    this.m = config.getString("mode", "FAST");
+  }
+}
+class Unrelated { Unrelated(int n) { mlc.getString("nope", "x"); } }`, origin);
+  const index = new Map([...component.classes, ...helper.classes].map(info => [info.qualified, info]));
+  followSkillLine(component.components, index);
+  const attributes = Object.fromEntries(component.components[0].attributes.map(a => [a.name, a]));
+  assert.deepEqual(Object.keys(attributes).sort(), ['mode', 'velocity']);
+  assert.deepEqual(attributes.velocity.aliases, ['v']);
+  assert.equal(attributes.velocity.default, '30');
+  assert.equal(attributes.velocity.provenance.via, 'demo.BallisticOptions');
 });
