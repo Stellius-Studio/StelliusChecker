@@ -21,7 +21,8 @@
           "visibility": "restricted",
           "baseUrl": "https://wiki.stellius.studio/mythicinstances"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "stellius/stellarvisuals",
@@ -162,7 +163,8 @@
           "visibility": "restricted",
           "baseUrl": "https://wiki.stellius.studio/celestialchat"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "stellius/raytraceantixray",
@@ -191,7 +193,8 @@
           "visibility": "restricted",
           "baseUrl": "https://wiki.stellius.studio/vendorstar"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "stellius/tombstar",
@@ -210,7 +213,8 @@
           "visibility": "restricted",
           "baseUrl": "https://wiki.stellius.studio/tombstar"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "stellius/starsync",
@@ -326,7 +330,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/mythicmobs"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "mythiccraft/mythiccrucible",
@@ -346,7 +351,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/mythiccrucible"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "mythiccraft/model-engine-4",
@@ -366,7 +372,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/modelengine"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "mythiccraft/mythicachievements",
@@ -386,7 +393,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/mythicachievements"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "mythiccraft/mythicrpg",
@@ -406,7 +414,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/mythicrpg"
         }
-      ]
+      ],
+      "wikiTags": true
     },
     {
       "id": "mythiccraft/mythicenchants",
@@ -467,7 +476,8 @@
           "visibility": "public",
           "baseUrl": "https://wiki.mythiccraft.io/mythicseasons"
         }
-      ]
+      ],
+      "wikiTags": true
     }
   ],
   "taxonomy": "data/tag-taxonomy.json"
